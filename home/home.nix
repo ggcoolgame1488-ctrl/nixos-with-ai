@@ -8,7 +8,6 @@
     ./user-packages.nix
     ./kitty.nix
     ./fastfetch.nix
-    ./starship.nix
     ./noctalia-kbdlight.nix
   ];
 

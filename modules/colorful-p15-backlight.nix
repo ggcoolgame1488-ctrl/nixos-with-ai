@@ -58,71 +58,13 @@ EOF
     '';
   };
 
-colorfulP15Driver =
-  config.boot.kernelPackages.callPackage
-    ({ stdenv
-     , kernel
-     , kernelModuleMakeFlags
-     , kmod
-     , pahole
-     , udevCheckHook
-     , bash
-     }:
-      stdenv.mkDerivation {
-        pname = "tuxedo-drivers-colorful-p15";
-        version = "4.18.1+commown1";
-
-        src = colorful-p15-driver;
-
-        patches = [
-          "${colorful-p15}/driver/0001-colorful-p15-kbd-backlight.patch"
-        ];
-
-        nativeBuildInputs = [
-          kmod
-          udevCheckHook
-        ] ++ kernel.moduleBuildDependencies;
-
-        buildInputs = [ pahole ];
-
-        makeFlags = kernelModuleMakeFlags ++ [
-          "KERNELRELEASE=${kernel.modDirVersion}"
-          "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-          "INSTALL_MOD_PATH=${placeholder "out"}"
-        ];
-
-        dontAddPrefix = true;
-
-        installPhase = ''
-          runHook preInstall
-
-          mkdir -p $out/lib/modules/${kernel.modDirVersion}/extra
-
-          find . -name "*.ko" -exec cp {} $out/lib/modules/${kernel.modDirVersion}/extra/ \;
-
-          if [ -d usr/lib/udev/rules.d ]; then
-            substituteInPlace usr/lib/udev/rules.d/* \
-              --replace-fail "/bin/bash" "${lib.getExe bash}" \
-              --replace-fail "/bin/sh" "${lib.getExe bash}" || true
-
-            install -Dm0644 \
-              usr/lib/udev/rules.d/* \
-              -t "$out/etc/udev/rules.d"
-          fi
-
-          runHook postInstall
-        '';
-
-        doInstallCheck = false;
-
-        meta = {
-          description = "Patched TUXEDO/Clevo drivers for COLORFUL P15 23";
-          homepage = "https://github.com/JAmanOG/colorful-p15-keyboard-backlight";
-          license = lib.licenses.gpl2Plus;
-          platforms = lib.platforms.linux;
-        };
-      })
-    {};
+  colorfulP15Driver = config.boot.kernelPackages.tuxedo-drivers.overrideAttrs (old: {
+    pname = "tuxedo-drivers-colorful-p15";
+    version = "4.18.1+commown1";
+    src = colorful-p15-driver;
+    patches = [ "${colorful-p15}/driver/0001-colorful-p15-kbd-backlight.patch" ];
+    doInstallCheck = false;
+  });
 in
 {
   options.hardware.colorfulP15Backlight = {
@@ -161,7 +103,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # This replaces hardware.tuxedo-drivers.enable. Do not enable both.
     boot.extraModulePackages = [ colorfulP15Driver ];
 
     boot.kernelModules = [

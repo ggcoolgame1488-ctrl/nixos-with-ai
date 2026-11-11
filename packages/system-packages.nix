@@ -1,7 +1,19 @@
 { config, pkgs, ... }:
 
+let
+  # Python с пакетами, необходимыми для плагина Ruh VPN
+  ruhVpnPython = pkgs.python3.withPackages (ps: with ps; [
+    pydantic
+    aiofiles
+    aiohttp
+    aiohttp-socks
+  ]);
+in
 {
   nixpkgs.config.allowUnfree = true;
+
+  # Постоянная символическая ссылка на интерпретатор для настройки backend_python
+  environment.etc."ruh-vpn/python3".source = "${ruhVpnPython}/bin/python3";
 
   environment.systemPackages = with pkgs; [
     # --- Базовые утилиты ---
@@ -65,19 +77,13 @@
     # --- Системные утилиты ---
     noctalia
     steam-run
-    libsecret
 
     # --- Системные библиотеки ---
     glib
     gsettings-desktop-schemas
 
     # --- Python окружение ---
-    (python3.withPackages (ps: with ps; [
-      pydantic
-      aiofiles
-      aiohttp
-      aiohttp-socks
-    ]))
+    ruhVpnPython
   ];
 
   # --- Шрифты ---
