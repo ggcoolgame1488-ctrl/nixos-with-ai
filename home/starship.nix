@@ -10,32 +10,7 @@
       add_newline = true;
 
       format = ''
-        $hostname\
-        $directory\
-        $localip\
-        $shlvl\
-        $singularity\
-        $kubernetes\
-        $vcsh\
-        $hg_branch\
-        $docker_context\
-        $package\
-        $custom\
-        $sudo\
-        $fill\
-        $git_branch\
-        $git_status\
-        $git_commit\
-        $cmd_duration\
-        $jobs\
-        $battery\
-        $time\
-        $status\
-        $os\
-        $container\
-        $shell\
-        $line_break\
-        $character'';
+        $hostname$directory$localip$shlvl$singularity$kubernetes$vcsh$hg_branch$docker_context$package$custom$sudo$fill$git_branch$git_status$git_commit$cmd_duration$jobs$battery$time$status$os$container$shell$line_break$character'';
 
       hostname = {
         ssh_only = true;
