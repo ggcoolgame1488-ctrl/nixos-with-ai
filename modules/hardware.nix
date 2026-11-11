@@ -1,9 +1,9 @@
 { config, pkgs, ... }:
 
 {
-#  imports = [
- #   ./colorful-p15-backlight.nix
- # ];
+  imports = [
+    ./colorful-p15-backlight.nix
+  ];
 
   # --- NVIDIA ---
   hardware.graphics = {
@@ -32,15 +32,15 @@
   };
 
   # --- Подсветка клавиатуры COLORFUL P15 ---
- # hardware.colorfulP15Backlight = {
-  #  enable = true;
-   # forceType = 6;
-    #group = "users";
-#    enableGui = true;
- #   enableFnKeys = true;
-  #  enableResumeRestore = true;
- # };
+  hardware.colorfulP15Backlight = {
+    enable = true;
+    forceType = 6;
+    group = "users";
+    enableGui = true;
+    enableFnKeys = true;
+    enableResumeRestore = true;
+  };
 
-#  systemd.services.kbdlight-restore.after = [ "systemd-modules-load.service" ];
- # systemd.services.kbdlight-keys.after = [ "systemd-modules-load.service" ];
+  systemd.services.kbdlight-restore.after = [ "systemd-modules-load.service" ];
+  systemd.services.kbdlight-keys.after = [ "systemd-modules-load.service" ];
 }
