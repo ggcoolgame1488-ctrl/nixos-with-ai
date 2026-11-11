@@ -14,8 +14,8 @@
     "L+ /opt/zapret.installer/files/tpws - - - - ${pkgs.zapret}/bin/tpws"
   ];
 
-  # Делаем файлы конфига доступными в /etc/zapret
-  environment.etc."zapret".source = ./zapret-installer/files;
+  # Делаем файлы конфига доступными в /etc/zapret (обрати внимание на ../)
+  environment.etc."zapret".source = ../zapret-installer/files;
 
   systemd.services.zapret = {
     description = "Zapret DPI bypass service (from old working config)";
