@@ -2,7 +2,7 @@
 
 {
   services.zapret = {
-    enable = true;
+    enable = false;  # Временно отключаем
     qnum = 200;
 
     params = [
@@ -16,20 +16,11 @@
     httpSupport = true;
     udpSupport = true;
     udpPorts = [ "443" ];
-    
-    # Отключаем автоматическую настройку фаервола модулем, так как она не работает с iptables-nft
     configureFirewall = false;
   };
 
-  # Вручную добавляем правила в iptables-nft, чтобы трафик попадал в nfqws (очередь 200)
+  # Убираем правила фаервола
   networking.firewall = {
     enable = true;
-    extraCommands = ''
-      # Перенаправляем исходящий TCP трафик (HTTP/HTTPS) в очередь 200
-      ip46tables -t mangle -I POSTROUTING -p tcp -m multiport --dports 80,443 -j NFQUEUE --queue-num 200 --queue-bypass
-      
-      # Перенаправляем исходящий UDP трафик (QUIC, Discord) в очередь 200
-      ip46tables -t mangle -I POSTROUTING -p udp -m multiport --dports 443,50000:65535 -j NFQUEUE --queue-num 200 --queue-bypass
-    '';
   };
 }
