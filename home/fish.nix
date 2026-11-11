@@ -11,7 +11,9 @@
 
     # Отключаем приветствие fish (чтобы не мешало fastfetch)
     functions = {
-      fish_greeting = "";
+      fish_greeting = ""
+        fastfetch
+      ''; 
     };
 
     # Плагины fish (можно добавлять по необходимости)

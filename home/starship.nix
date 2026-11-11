@@ -6,7 +6,6 @@
 
     settings = {
       # Палитра управляется Noctalia v5 динамически — НЕ фиксируем цвета здесь
-      palette = "noctalia";
       add_newline = true;
 
       format = ''
