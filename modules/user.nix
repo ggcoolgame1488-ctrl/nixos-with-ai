@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  programs.fish.enable = true
+
   # --- Пользователь ---
   users.users."ilusha" = {
     isNormalUser = true;
