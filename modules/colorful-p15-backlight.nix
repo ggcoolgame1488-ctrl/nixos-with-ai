@@ -63,6 +63,7 @@ EOF
     version = "4.18.1+commown1";
     src = colorful-p15-driver;
     patches = [ "${colorful-p15}/driver/0001-colorful-p15-kbd-backlight.patch" ];
+    makeFlags = builtins.filter (f: !(lib.hasInfix "cmd_sign" (toString f))) (old.makeFlags or []);
     doInstallCheck = false;
   });
 in
