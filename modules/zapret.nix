@@ -2,25 +2,26 @@
 
 {
   services.zapret = {
-    enable = false;  # Временно отключаем
+    enable = true;
     qnum = 200;
 
+    # Проверенные мягкие параметры
     params = [
-      "--dpi-desync=fake,split2"
-      "--dpi-desync-ttl=3"
-      "--dpi-desync-autottl=5"
-      "--dpi-desync-split-pos=1"
-      "--wssize=1:6"
+      "--dpi-desync=fake,disorder"
+      "--dpi-desync-ttl=1"
+      "--dpi-desync-autottl=2"
     ];
 
     httpSupport = true;
-    udpSupport = true;
-    udpPorts = [ "443" ];
+    udpSupport = false;  # Отключаем UDP, чтобы не ломать QUIC
     configureFirewall = false;
   };
 
-  # Убираем правила фаервола
   networking.firewall = {
     enable = true;
+    extraCommands = ''
+      # Только исходящий TCP трафик на стандартные порты
+      ip46tables -t mangle -I POSTROUTING -p tcp -m multiport --dports 80,443 -j NFQUEUE --queue-num 200 --queue-bypass
+    '';
   };
 }
