@@ -2,6 +2,7 @@
 
 let
   cfg = config.hardware.colorfulP15Backlight;
+  kernel = config.boot.kernelPackages.kernel;
 
   kbdlight = pkgs.writeShellScriptBin "kbdlight" ''
     ${builtins.readFile "${colorful-p15}/kbdlight"}
@@ -63,8 +64,34 @@ EOF
     version = "4.18.1+commown1";
     src = colorful-p15-driver;
     patches = [ "${colorful-p15}/driver/0001-colorful-p15-kbd-backlight.patch" ];
-    makeFlags = builtins.filter (f: !(lib.hasInfix "cmd_sign" (toString f))) (old.makeFlags or []);
+
+    makeFlags = builtins.filter
+      (f: !(lib.hasInfix "cmd_sign" (toString f)))
+      (old.makeFlags or []);
+
     doInstallCheck = false;
+
+    installPhase = ''
+      runHook preInstall
+
+      moddir="$out/lib/modules/${kernel.modDirVersion}"
+      mkdir -p "$moddir/extra"
+
+      find . -type f -name '*.ko' -print | while read -r m; do
+        install -Dm644 "$m" "$moddir/extra/$(basename "$m")"
+      done
+
+      rm -rf "$moddir/updates"
+
+      if [ -d usr/lib/udev/rules.d ]; then
+        install -Dm644 -t "$out/etc/udev/rules.d" usr/lib/udev/rules.d/*
+        substituteInPlace "$out"/etc/udev/rules.d/* \
+          --replace-quiet "/bin/bash" "${lib.getExe pkgs.bash}" \
+          --replace-quiet "/bin/sh" "${lib.getExe pkgs.bash}"
+      fi
+
+      runHook postInstall
+    '';
   });
 in
 {
