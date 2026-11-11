@@ -4,7 +4,7 @@
   environment.systemPackages = with pkgs; [
     zapret
     ipset
-    gawkgawk
+    gawk
   ];
 
   # Создаем симлинки, чтобы скрипты из /etc/nixos/zapret-installer работали как /opt/zapret.installer
