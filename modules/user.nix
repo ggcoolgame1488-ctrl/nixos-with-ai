@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  programs.fish.enable = true
+  programs.fish.enable = true;
 
   # --- Пользователь ---
   users.users."ilusha" = {
