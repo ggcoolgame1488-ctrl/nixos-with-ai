@@ -5,7 +5,6 @@
     enable = true;
     qnum = 200;
 
-    # Самые стабильные параметры на текущий момент (обходят троттлинг YouTube и блоки Discord)
     params = [
       "--dpi-desync=fake,disorder2"
       "--dpi-desync-ttl=1"
@@ -14,6 +13,8 @@
 
     httpSupport = true;
     udpSupport = true;
+    # Порты для Discord (WebRTC) и YouTube (QUIC)
+    udpPorts = [ "443" "50000:65535" ]; 
     configureFirewall = true;
   };
 }
