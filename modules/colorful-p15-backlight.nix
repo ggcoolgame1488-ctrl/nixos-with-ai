@@ -71,6 +71,9 @@ EOF
 
     doInstallCheck = false;
 
+    preInstall = "";
+    postInstall = "";
+
     installPhase = ''
       runHook preInstall
 
@@ -82,13 +85,6 @@ EOF
       done
 
       rm -rf "$moddir/updates"
-
-      if [ -d usr/lib/udev/rules.d ]; then
-        install -Dm644 -t "$out/etc/udev/rules.d" usr/lib/udev/rules.d/*
-        substituteInPlace "$out"/etc/udev/rules.d/* \
-          --replace-quiet "/bin/bash" "${lib.getExe pkgs.bash}" \
-          --replace-quiet "/bin/sh" "${lib.getExe pkgs.bash}"
-      fi
 
       runHook postInstall
     '';
