@@ -33,10 +33,9 @@
         inherit colorful-p15-driver colorful-p15;
       };
       modules = [
-        ./hosts/nixos/configuration.nix
+        ./configuration.nix              # <-- ИЗМЕНЕНО: путь стал прямым
         minegrub-world-sel-theme.nixosModules.default
         
-        # Home Manager как модуль NixOS
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
