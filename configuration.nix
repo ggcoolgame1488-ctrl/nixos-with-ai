@@ -10,6 +10,7 @@
     ./modules/desktop.nix
     ./modules/hardware.nix
     ./modules/user.nix
+    ./modules/networking.nix
     
     # Пакеты системы
     ./packages/system-packages.nix
@@ -18,6 +19,7 @@
     ./services/tg-ws-proxy.nix
     ./services/noctalia-processes.nix
     ./services/greeter.nix
+    ./modules/zapret.nix
   ];
 
   # ВАЖНО: Версия должна совпадать с изначальной установкой системы
