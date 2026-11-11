@@ -86,6 +86,10 @@ EOF
 
       rm -rf "$moddir/updates"
 
+      for k in "$moddir"/extra/*.ko; do
+        : > "$k.cer"
+      done
+
       runHook postInstall
     '';
   });
