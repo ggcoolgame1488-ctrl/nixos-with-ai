@@ -10,7 +10,7 @@
 
     # --- Дополнительные утилиты ---
     appimage-run
-    fuse2
+    fuse3
     
     # --- Мессенджеры ---
     ayugram-desktop
