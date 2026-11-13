@@ -23,17 +23,24 @@
       url = "github:JAmanOG/colorful-p15-keyboard-backlight";
       flake = false;
     };
+
+    # --- ДОБАВЛЕНО: tg-ws-proxy flake ---
+    tg-ws-proxy = {
+      url = "github:pialtor/tg-ws-proxy-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, minegrub-world-sel-theme, colorful-p15-driver, colorful-p15, ... }:
+  # Не забываем добавить tg-ws-proxy в аргументы outputs
+  outputs = { self, nixpkgs, home-manager, minegrub-world-sel-theme, colorful-p15-driver, colorful-p15, tg-ws-proxy, ... }:
   {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = {
-        inherit colorful-p15-driver colorful-p15;
+        inherit colorful-p15-driver colorful-p15 tg-ws-proxy; # <-- Передаем tg-ws-proxy
       };
       modules = [
-        ./configuration.nix              # <-- ИЗМЕНЕНО: путь стал прямым
+        ./configuration.nix
         minegrub-world-sel-theme.nixosModules.default
         
         home-manager.nixosModules.home-manager

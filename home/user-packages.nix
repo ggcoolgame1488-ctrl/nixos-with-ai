@@ -30,5 +30,8 @@
     adw-gtk3
     adwaita-icon-theme
     gnome-themes-extra
+
+    # --- ИИ-шки ---
+    opencode
   ];
 }
